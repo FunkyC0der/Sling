@@ -37,8 +37,6 @@ namespace Sling.Level.Hud
 
     protected override async UniTask OnFlowAsync(CancellationToken ct)
     {
-      CursorLockMode previousCursorLockState = Cursor.lockState;
-
       Cursor.lockState = CursorLockMode.None;
       Cursor.visible = true;
 
@@ -64,8 +62,7 @@ namespace Sling.Level.Hud
       finally
       {
         // The setting may have been changed in the settings window opened from the pause.
-        Cursor.visible = _settingsModel.IsCursorVisible.Value;
-        Cursor.lockState = previousCursorLockState;
+        GameplayCursor.Apply(_settingsModel.IsCursorVisible.Value);
       }
 
       Complete(result);

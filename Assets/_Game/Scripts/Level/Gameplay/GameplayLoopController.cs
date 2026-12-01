@@ -35,8 +35,7 @@ namespace Sling.Level.Gameplay
       bool wasCursorVisible = Cursor.visible;
       CursorLockMode previousCursorLockState = Cursor.lockState;
 
-      Cursor.visible = _settingsModel.IsCursorVisible.Value;
-      Cursor.lockState = CursorLockMode.Locked;
+      GameplayCursor.Apply(_settingsModel.IsCursorVisible.Value);
       AddDisposable(new DisposableToken(() =>
       {
         Cursor.visible = wasCursorVisible;
