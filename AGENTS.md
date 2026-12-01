@@ -21,16 +21,14 @@ AngryMeatBoy — 2D slingshot platformer. Unity version: `ProjectSettings/Projec
 - `CancellationToken` on every await. Subscribe in `OnStart`; cleanup via `AddDisposable`. Dispose Unity objects the controller created.
 - Inspector fields: `public` + `_underscore` (never `[SerializeField] private`). Do not mass-convert existing private SerializeFields. `[SerializeReference]` for polymorphic types. Private constants: `_kKPascalCase`.
 - No `FindObjectOfType` / singletons / static locators. No gameplay numbers outside configs. No comments unless WHY is non-obvious. New Input System only. 2D physics only (`Rigidbody2D`, `Physics2D`).
+- UI is UI Toolkit (UXML/USS/UIDocument), not uGUI; use the `unity:ui-uitk` skill.
 - Folder = DI scope (each scope registers its folder's types in its `*ScopeController`): game-wide top-level folders ↔ `GameScopeController` (started by `Bootstrap/GameBootstrapper`); `MainMenu/` ↔ `MainMenuScopeController`; `Level/` ↔ `LevelScopeController`; `Level/Player/` ↔ `PlayerScopeController`; `Common/` only if used by ≥2 scopes; namespace mirrors path; one feature = one flat folder. New feature: Config → Model? → Controller → View? → register in matching scope → `Execute` from parent.
 
 ## Router (pick one; do not chain)
 
-- UI (`.uxml` / `.uss` / UIDocument): `.agents/skills/ui-uitk/SKILL.md` — this project is UI Toolkit, not uGUI.
 - Level foliage on Ground tops: `.agents/skills/place-ground-decorations/SKILL.md`
-- Audio import / mixer memory: `.agents/skills/optimize-audio/SKILL.md`
 - Pixel grid: `Documents/PIXEL_LAYOUT.md`
 - Palette: `Documents/color-palette-sling-hero.md`
-- Drive live Unity Editor / CLI: `.agents/skills/unity-cli/SKILL.md`
 
 Default: do not open docs or skills. Do not walk their related links.
 
