@@ -11,7 +11,7 @@ AngryMeatBoy — 2D slingshot platformer. Unity version: `ProjectSettings/Projec
 - Search narrowly. Do not read unchanged files, secrets, lockfiles, generated output, `Library/`, `Temp/`, `graphify-out/`, `Assets/Screenshots/`, or `**/*.html`.
 - Verify only affected targeted tests. After two identical infrastructure failures, diagnose — do not rerun.
 - Independent obvious edits: do them. Cross-cutting design: ask first.
-- Change docs only if this message asks. Do not follow Related / See also links if one file already answers.
+- Change docs only if this message asks — except project memory in `docs/`, updated at session end per `docs/AGENTS.md`. Do not follow Related / See also links if one file already answers.
 
 ## Conventions
 
@@ -26,7 +26,6 @@ AngryMeatBoy — 2D slingshot platformer. Unity version: `ProjectSettings/Projec
 ## Router (pick one; do not chain)
 
 - UI (`.uxml` / `.uss` / UIDocument): `.agents/skills/ui-uitk/SKILL.md` — this project is UI Toolkit, not uGUI.
-- Kanban / `.devtool/features/`: `.agents/skills/kanban-markdown/SKILL.md`
 - Level foliage on Ground tops: `.agents/skills/place-ground-decorations/SKILL.md`
 - Audio import / mixer memory: `.agents/skills/optimize-audio/SKILL.md`
 - Pixel grid: `Documents/PIXEL_LAYOUT.md`
@@ -34,3 +33,10 @@ AngryMeatBoy — 2D slingshot platformer. Unity version: `ProjectSettings/Projec
 - Drive live Unity Editor / CLI: `.agents/skills/unity-cli/SKILL.md`
 
 Default: do not open docs or skills. Do not walk their related links.
+
+## Project memory
+
+- `docs/NOW.md` — current state; **read first** every session.
+- `docs/DECISIONS.md` — decisions and reasons (`D-xx`), incl. the release goal. `docs/FACTS.md` — external services (`F-xx`). `docs/JOURNAL.md` — session history.
+- `docs/AGENTS.md` — how to keep these files; open it at session end.
+- Do not change a `D-xx` silently: propose a replacement and ask the owner (Yehor).

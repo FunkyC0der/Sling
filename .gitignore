@@ -73,9 +73,6 @@ mono_crash.*
 .agents/
 .codex/
 
-# Kanban board
-.devtool/
-
 # Tiled local files
 Assets/_Game/Tiled/Test.tiled-session
 Assets/_Game/Tiled/Test.tiled-session.meta
